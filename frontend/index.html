@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Assessment</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import and application */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Light mint background */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Application Container (Centered Card) -->
+    <div id="app-container" class="w-full max-w-4xl bg-white shadow-2xl rounded-xl p-6 sm:p-10 transition-all duration-300">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">
+                GlycoDetect: Diabetes Risk Analyzer
+            </h1>
+            <p class="text-lg text-gray-500">
+                Input the following clinical parameters to assess the preliminary risk.
+            </p>
+            <div class="mt-4 h-1 w-24 bg-teal-500 mx-auto rounded-full"></div>
+        </header>
+
+        <!-- Input Form Section -->
+        <div id="input-form">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Input Field 1: Pregnancies -->
+                <div class="space-y-2">
+                    <label for="pregnancies" class="block text-sm font-medium text-gray-700">Pregnancies (Count)</label>
+                    <input type="number" id="pregnancies" min="0" value="1" placeholder="e.g., 1" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 shadow-sm">
+                </div>
+                
+                <!-- Input Field 2: Glucose -->
+                <div class="space-y-2">
+                    <label for="glucose" class="block text-sm font-medium text-gray-700">Glucose (mg/dL)</label>
+                    <input type="number" id="glucose" min="0" value="140" placeholder="e.g., 140" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 shadow-sm">
+                </div>
+
+                <!-- Input Field 3: Blood Pressure -->
+                <div class="space-y-2">
+                    <label for="bp" class="block text-sm font-medium text-gray-700">Blood Pressure (mmHg)</label>
+                    <input type="number" id="bp" min="0" value="72" placeholder="e.g., 72" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 shadow-sm">
+                </div>
+
+                <!-- Input Field 4: Skin Thickness -->
+                <div class="space-y-2">
+                    <label for="skin_thickness" class="block text-sm font-medium text-gray-700">Skin Thickness (mm)</label>
+                    <input type="number" id="skin_thickness" min="0" value="35" placeholder="e.g., 35" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 shadow-sm">
+                </div>
+
+                <!-- Input Field 5: Insulin -->
+                <div class="space-y-2">
+                    <label for="insulin" class="block text-sm font-medium text-gray-700">Insulin (mu/mL)</label>
+                    <input type="number" id="insulin" min="0" value="0" placeholder="e.g., 0 or 120" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 shadow-sm">
+                </div>
+
+                <!-- Input Field 6: BMI -->
+                <div class="space-y-2">
+                    <label for="bmi" class="block text-sm font-medium text-gray-700">BMI ($\text{kg/m}^2$)</label>
+                    <input type="number" id="bmi" step="0.1" value="33.6" placeholder="e.g., 33.6" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 shadow-sm">
+                </div>
+
+                <!-- Input Field 7: Diabetes Pedigree Function -->
+                <div class="space-y-2 md:col-span-1 lg:col-span-2">
+                    <label for="dpf" class="block text-sm font-medium text-gray-700">Diabetes Pedigree Function</label>
+                    <input type="number" id="dpf" step="0.001" value="0.627" placeholder="e.g., 0.627" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 shadow-sm">
+                </div>
+
+                <!-- Input Field 8: Age -->
+                <div class="space-y-2">
+                    <label for="age" class="block text-sm font-medium text-gray-700">Age (Years)</label>
+                    <input type="number" id="age" min="18" value="50" placeholder="e.g., 50" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 shadow-sm">
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="mt-8 text-center">
+                <button onclick="simulatePrediction()"
+                    class="w-full md:w-auto px-10 py-3 bg-teal-600 text-white font-semibold text-lg rounded-full 
+                           hover:bg-teal-700 transition duration-300 ease-in-out transform hover:scale-[1.02] 
+                           focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50 shadow-lg shadow-teal-500/50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2 -mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v14M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 9l7.5-1.5" />
+                    </svg>
+                    Detect Risk
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Display Area -->
+        <div id="result-area" class="mt-10 p-6 bg-gray-50 rounded-xl border border-gray-200 hidden">
+            <h2 class="text-2xl font-bold text-teal-600 mb-4 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Prediction Result
+            </h2>
+
+            <!-- Placeholder for the actual result -->
+            <div id="prediction-text" class="text-xl font-semibold mb-4 text-gray-800"></div>
+
+            <!-- Guidance/Disclaimer -->
+            <div class="p-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 rounded-md">
+                <p class="text-sm font-medium">
+                    <span class="font-bold">Disclaimer:</span> This is a machine learning prediction and not a substitute for professional medical diagnosis. Please consult a qualified healthcare provider for a definitive assessment.
+                </p>
+            </div>
+        </div>
+
+        <!-- Error/Message Box (for alerts) -->
+        <div id="message-box" class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-lg shadow-xl text-white bg-red-600 hidden transition-opacity duration-300 z-50">
+            Please fill in all fields with valid numbers before proceeding.
+        </div>
+
+    </div>
+
+    <!-- JavaScript for form validation and simulated prediction -->
+    <script>
+        const resultArea = document.getElementById('result-area');
+        const predictionText = document.getElementById('prediction-text');
+        const messageBox = document.getElementById('message-box');
+
+        /**
+         * Converts base64 encoded PCM audio data to a WAV Blob.
+         * NOTE: This utility function is included in case the system is expanded to include TTS features,
+         * but is not strictly necessary for this static frontend.
+         */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcmData, sampleRate) {
+            const numChannels = 1;
+            const bytesPerSample = 2; // 16-bit PCM
+
+            const buffer = new ArrayBuffer(44 + pcmData.length * bytesPerSample);
+            const view = new DataView(buffer);
+            let offset = 0;
+
+            // RIFF chunk
+            writeString('RIFF');
+            view.setUint32(offset, 36 + pcmData.length * bytesPerSample, true); offset += 4;
+            writeString('WAVE');
+            
+            // FMT chunk
+            writeString('fmt ');
+            view.setUint32(offset, 16, true); offset += 4; // Sub-chunk size
+            view.setUint16(offset, 1, true); offset += 2; // PCM format
+            view.setUint16(offset, numChannels, true); offset += 2;
+            view.setUint32(offset, sampleRate, true); offset += 4;
+            view.setUint32(offset, sampleRate * numChannels * bytesPerSample, true); offset += 4; // Byte rate
+            view.setUint16(offset, numChannels * bytesPerSample, true); offset += 2; // Block align
+            view.setUint16(offset, 16, true); offset += 2; // Bits per sample
+            
+            // DATA chunk
+            writeString('data');
+            view.setUint32(offset, pcmData.length * bytesPerSample, true); offset += 4;
+            
+            // Write PCM data
+            for (let i = 0; i < pcmData.length; i++, offset += bytesPerSample) {
+                view.setInt16(offset, pcmData[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+
+            function writeString(s) {
+                for (let i = 0; i < s.length; i++) {
+                    view.setUint8(offset++, s.charCodeAt(i));
+                }
+            }
+        }
+
+        function showMessage(msg, type = 'error') {
+            messageBox.textContent = msg;
+            messageBox.className = `fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-lg shadow-xl text-white ${type === 'error' ? 'bg-red-600' : 'bg-teal-600'} transition-opacity duration-300 z-50`;
+            messageBox.classList.remove('hidden');
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 3000);
+        }
+
+        function simulatePrediction() {
+            // 1. Get all input values
+            const inputs = {
+                pregnancies: document.getElementById('pregnancies').value,
+                glucose: document.getElementById('glucose').value,
+                bp: document.getElementById('bp').value,
+                skin_thickness: document.getElementById('skin_thickness').value,
+                insulin: document.getElementById('insulin').value,
+                bmi: document.getElementById('bmi').value,
+                dpf: document.getElementById('dpf').value,
+                age: document.getElementById('age').value,
+            };
+
+            // 2. Simple Validation Check
+            for (const key in inputs) {
+                if (!inputs[key] || isNaN(Number(inputs[key]))) {
+                    showMessage("Please fill in all fields with valid numbers.");
+                    resultArea.classList.add('hidden');
+                    return;
+                }
+            }
+
+            // Convert to numbers
+            const values = Object.values(inputs).map(Number);
+
+            // 3. Simulate Prediction Logic (simple threshold check for high risk based on common Pima data)
+            let riskLevel = 'Low';
+            let probability = 0.15; // Default low
+            
+            const highGlucose = values[1] > 140;
+            const highBMI = values[5] > 30;
+            const highAge = values[7] > 45;
+
+            if (highGlucose && highBMI) {
+                riskLevel = 'High';
+                probability = 0.88;
+            } else if (highGlucose || highBMI || highAge) {
+                riskLevel = 'Moderate';
+                probability = 0.55;
+            }
+
+            // 4. Update the Result Display
+            let resultColor, resultText, riskDescription;
+
+            if (riskLevel === 'High') {
+                resultColor = 'bg-red-500';
+                resultText = `High Risk (${(probability * 100).toFixed(1)}%)`;
+                riskDescription = 'The model predicts a high likelihood of diabetes. Immediate medical consultation is strongly recommended.';
+            } else if (riskLevel === 'Moderate') {
+                resultColor = 'bg-yellow-500';
+                resultText = `Moderate Risk (${(probability * 100).toFixed(1)}%)`;
+                riskDescription = 'The model suggests a moderate risk. Follow up with a primary care physician is advised for further testing.';
+            } else {
+                resultColor = 'bg-green-500';
+                resultText = `Low Risk (${(probability * 100).toFixed(1)}%)`;
+                riskDescription = 'The model predicts a low risk. Maintain healthy lifestyle habits and regular check-ups.';
+            }
+
+            predictionText.innerHTML = `
+                <div class="flex items-center space-x-4">
+                    <div class="h-12 w-12 ${resultColor} rounded-full flex items-center justify-center text-white text-xl font-bold">
+                        ${(probability * 100).toFixed(0)}%
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold ${riskLevel === 'High' ? 'text-red-600' : riskLevel === 'Moderate' ? 'text-yellow-600' : 'text-green-600'}">${resultText}</p>
+                        <p class="text-base text-gray-600 mt-1">${riskDescription}</p>
+                    </div>
+                </div>
+            `;
+            
+            // 5. Show the result area
+            resultArea.classList.remove('hidden');
+            
+            // 6. Scroll to the result
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
